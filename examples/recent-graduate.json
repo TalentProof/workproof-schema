@@ -1,5 +1,5 @@
 {
-  "$schema": "https://workproof-schema.org/v0.1.json",
+  "$schema": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "specVersion": "0.1",
   "generatedAt": "2026-05-20T10:00:00Z",
   "summary": "Recent CS graduate with strong frontend assessment results and active GitHub history across four personal projects. Fast learner with high growth velocity \u2014 two new technical domains added in the last six months.",
@@ -34,7 +34,7 @@
           "type": "academic",
           "sourceId": "berkeley:capstone:2026",
           "description": "Senior capstone: data visualisation tool, primary author",
-          "weight": 0.20,
+          "weight": 0.2,
           "verifiedAt": "2026-05-01T00:00:00Z"
         }
       ],
@@ -71,7 +71,9 @@
   "collaborationGraph": {
     "peerCount": 3,
     "verifiedCollaborations": 1,
-    "domains": ["frontend-engineering"]
+    "domains": [
+      "frontend-engineering"
+    ]
   },
   "sources": [
     {
@@ -126,8 +128,14 @@
     "availability": "active",
     "consentLevel": 1,
     "topClusters": [
-      { "name": "frontend-engineering", "confidence": 0.58 },
-      { "name": "machine-learning-fundamentals", "confidence": 0.42 }
+      {
+        "name": "frontend-engineering",
+        "confidence": 0.58
+      },
+      {
+        "name": "machine-learning-fundamentals",
+        "confidence": 0.42
+      }
     ],
     "hasAttestations": true,
     "sourceCount": 3,

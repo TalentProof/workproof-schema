@@ -70,7 +70,7 @@ scores that reflect the quality of evidence available.
 
 ```json
 {
-  "$schema": "https://workproof-schema.org/v0.1.json",
+  "$schema": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "specVersion": "0.1",
   "generatedAt": "2026-04-27T10:00:00Z",
   "updatedAt": "2026-04-27T10:00:00Z",
@@ -395,7 +395,7 @@ explicitly required for a role.
 
 ```json
 {
-  "$schema": "https://workproof-schema.org/v0.1.json",
+  "$schema": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "specVersion": "0.1",
   "generatedAt": "2026-04-27T10:00:00Z",
   "updatedAt": "2026-04-27T10:00:00Z",
@@ -874,5 +874,5 @@ commercial work:
 
 ```
 WorkProof Schema v0.1 (2026). TalentProof.
-https://workproof-schema.org
+https://github.com/TalentProof/workproof-schema
 ```

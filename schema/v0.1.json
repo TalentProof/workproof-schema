@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://workproof-schema.org/v0.1.json",
+  "$id": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "title": "WorkProof Schema v0.1",
   "description": "An open specification for verified professional knowledge graphs.",
   "type": "object",
@@ -51,23 +51,38 @@
     "skillClusters": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/SkillCluster" }
+      "items": {
+        "$ref": "#/$defs/SkillCluster"
+      }
     },
-    "collaborationGraph": { "$ref": "#/$defs/CollaborationGraph" },
+    "collaborationGraph": {
+      "$ref": "#/$defs/CollaborationGraph"
+    },
     "sources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/Source" }
+      "items": {
+        "$ref": "#/$defs/Source"
+      }
     },
     "attestations": {
       "type": "array",
-      "items": { "$ref": "#/$defs/Attestation" }
+      "items": {
+        "$ref": "#/$defs/Attestation"
+      }
     },
-    "agentCard": { "$ref": "#/$defs/AgentCardExtension" }
+    "agentCard": {
+      "$ref": "#/$defs/AgentCardExtension"
+    }
   },
   "$defs": {
     "SkillCluster": {
       "type": "object",
-      "required": ["id", "displayName", "confidence", "evidence"],
+      "required": [
+        "id",
+        "displayName",
+        "confidence",
+        "evidence"
+      ],
       "properties": {
         "id": {
           "type": "string",
@@ -93,7 +108,12 @@
           "properties": {
             "scale": {
               "type": "string",
-              "enum": ["personal", "team", "org", "production-scale"]
+              "enum": [
+                "personal",
+                "team",
+                "org",
+                "production-scale"
+              ]
             },
             "context": {
               "type": "string",
@@ -104,7 +124,9 @@
         "evidence": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/EvidenceItem" }
+          "items": {
+            "$ref": "#/$defs/EvidenceItem"
+          }
         },
         "lastUpdated": {
           "type": "string",
@@ -114,7 +136,11 @@
     },
     "EvidenceItem": {
       "type": "object",
-      "required": ["type", "sourceId", "weight"],
+      "required": [
+        "type",
+        "sourceId",
+        "weight"
+      ],
       "properties": {
         "type": {
           "type": "string",
@@ -168,18 +194,25 @@
         },
         "domains": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "c2cEdges": {
           "type": "array",
-          "items": { "$ref": "#/$defs/C2CEdge" },
+          "items": {
+            "$ref": "#/$defs/C2CEdge"
+          },
           "description": "Only included at consent level L3 or higher"
         }
       }
     },
     "C2CEdge": {
       "type": "object",
-      "required": ["peerHandle", "evidenceBasis"],
+      "required": [
+        "peerHandle",
+        "evidenceBasis"
+      ],
       "properties": {
         "peerHandle": {
           "type": "string",
@@ -187,7 +220,9 @@
         },
         "sharedClusters": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "collaborationStrength": {
           "type": "number",
@@ -206,7 +241,10 @@
     },
     "Source": {
       "type": "object",
-      "required": ["type", "status"],
+      "required": [
+        "type",
+        "status"
+      ],
       "properties": {
         "type": {
           "type": "string",
@@ -235,7 +273,11 @@
         },
         "status": {
           "type": "string",
-          "enum": ["active", "error", "disconnected"]
+          "enum": [
+            "active",
+            "error",
+            "disconnected"
+          ]
         },
         "artifactCount": {
           "type": "integer",
@@ -257,8 +299,12 @@
         "revoked"
       ],
       "properties": {
-        "id": { "type": "string" },
-        "issuerName": { "type": "string" },
+        "id": {
+          "type": "string"
+        },
+        "issuerName": {
+          "type": "string"
+        },
         "issuerDomain": {
           "type": "string",
           "format": "hostname"
@@ -278,7 +324,9 @@
         },
         "period": {
           "type": "object",
-          "required": ["start"],
+          "required": [
+            "start"
+          ],
           "properties": {
             "start": {
               "type": "string",
@@ -294,9 +342,14 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["clusterId", "confidence"],
+            "required": [
+              "clusterId",
+              "confidence"
+            ],
             "properties": {
-              "clusterId": { "type": "string" },
+              "clusterId": {
+                "type": "string"
+              },
               "confidence": {
                 "type": "number",
                 "minimum": 0,
@@ -313,15 +366,22 @@
           "type": "string",
           "format": "date-time"
         },
-        "candidateApproved": { "type": "boolean" },
-        "revoked": { "type": "boolean" },
+        "candidateApproved": {
+          "type": "boolean"
+        },
+        "revoked": {
+          "type": "boolean"
+        },
         "credential": {
           "type": "string",
           "description": "Encoded W3C VC payload"
         },
         "credentialFormat": {
           "type": "string",
-          "enum": ["jwt_vc", "json_ld_vc"]
+          "enum": [
+            "jwt_vc",
+            "json_ld_vc"
+          ]
         }
       }
     },
@@ -338,7 +398,11 @@
         },
         "availability": {
           "type": "string",
-          "enum": ["closed", "passive", "active"]
+          "enum": [
+            "closed",
+            "passive",
+            "active"
+          ]
         },
         "consentLevel": {
           "type": "integer",
@@ -351,7 +415,9 @@
           "items": {
             "type": "object",
             "properties": {
-              "name": { "type": "string" },
+              "name": {
+                "type": "string"
+              },
               "confidence": {
                 "type": "number",
                 "minimum": 0,
@@ -360,7 +426,9 @@
             }
           }
         },
-        "hasAttestations": { "type": "boolean" },
+        "hasAttestations": {
+          "type": "boolean"
+        },
         "sourceCount": {
           "type": "integer",
           "minimum": 0

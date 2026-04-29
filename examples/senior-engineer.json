@@ -1,5 +1,5 @@
 {
-  "$schema": "https://workproof-schema.org/v0.1.json",
+  "$schema": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "specVersion": "0.1",
   "generatedAt": "2026-04-27T10:00:00Z",
   "updatedAt": "2026-04-27T10:00:00Z",
@@ -35,7 +35,7 @@
           "type": "attestation",
           "sourceId": "att_01j8abc123",
           "description": "Employer-attested: led three production React deployments",
-          "weight": 0.20,
+          "weight": 0.2,
           "verifiedAt": "2024-12-15T00:00:00Z"
         }
       ],
@@ -62,7 +62,7 @@
           "type": "peer",
           "sourceId": "peer:handle:anish-mehta",
           "description": "Co-authored tooling project, verified collaboration",
-          "weight": 0.10,
+          "weight": 0.1,
           "verifiedAt": "2026-01-15T00:00:00Z"
         }
       ],
@@ -72,7 +72,10 @@
   "collaborationGraph": {
     "peerCount": 8,
     "verifiedCollaborations": 3,
-    "domains": ["frontend-engineering", "developer-tooling"]
+    "domains": [
+      "frontend-engineering",
+      "developer-tooling"
+    ]
   },
   "sources": [
     {
@@ -120,8 +123,14 @@
     "availability": "passive",
     "consentLevel": 1,
     "topClusters": [
-      { "name": "frontend-engineering", "confidence": 0.91 },
-      { "name": "developer-tooling", "confidence": 0.61 }
+      {
+        "name": "frontend-engineering",
+        "confidence": 0.91
+      },
+      {
+        "name": "developer-tooling",
+        "confidence": 0.61
+      }
     ],
     "hasAttestations": true,
     "sourceCount": 2,

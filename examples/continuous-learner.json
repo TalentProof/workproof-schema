@@ -1,5 +1,5 @@
 {
-  "$schema": "https://workproof-schema.org/v0.1.json",
+  "$schema": "https://raw.githubusercontent.com/TalentProof/workproof-schema/main/schema/v0.1.json",
   "specVersion": "0.1",
   "generatedAt": "2026-04-10T10:00:00Z",
   "summary": "Cloud platform engineer transitioning from on-prem infrastructure. Verified Microsoft Azure certifications and Google Cloud coursework, paired with active GitHub projects demonstrating applied skills.",
@@ -73,7 +73,7 @@
           "type": "certification",
           "sourceId": "github-cert:actions-2025",
           "description": "GitHub Actions Certification",
-          "weight": 0.20,
+          "weight": 0.2,
           "verifiedAt": "2025-08-10T00:00:00Z"
         },
         {
@@ -90,7 +90,10 @@
   "collaborationGraph": {
     "peerCount": 5,
     "verifiedCollaborations": 2,
-    "domains": ["cloud-infrastructure", "devops-automation"]
+    "domains": [
+      "cloud-infrastructure",
+      "devops-automation"
+    ]
   },
   "sources": [
     {
@@ -129,8 +132,14 @@
     "availability": "passive",
     "consentLevel": 1,
     "topClusters": [
-      { "name": "cloud-infrastructure", "confidence": 0.74 },
-      { "name": "devops-automation", "confidence": 0.69 }
+      {
+        "name": "cloud-infrastructure",
+        "confidence": 0.74
+      },
+      {
+        "name": "devops-automation",
+        "confidence": 0.69
+      }
     ],
     "hasAttestations": false,
     "sourceCount": 4,
