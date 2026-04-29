@@ -1,0 +1,139 @@
+{
+  "$schema": "https://workproof-schema.org/v0.1.json",
+  "specVersion": "0.1",
+  "generatedAt": "2026-04-10T10:00:00Z",
+  "summary": "Cloud platform engineer transitioning from on-prem infrastructure. Verified Microsoft Azure certifications and Google Cloud coursework, paired with active GitHub projects demonstrating applied skills.",
+  "growthEdge": "Deepening into MLOps \u2014 just started Google Cloud Professional ML Engineer prep.",
+  "growthVelocity": 0.68,
+  "skillClusters": [
+    {
+      "id": "cloud-infrastructure",
+      "name": "cloud-infrastructure",
+      "displayName": "Cloud Infrastructure",
+      "confidence": 0.74,
+      "executionDepth": {
+        "scale": "team",
+        "context": "Migrated team's CI/CD to Azure DevOps. Two production GCP deployments via Terraform."
+      },
+      "evidence": [
+        {
+          "type": "certification",
+          "sourceId": "microsoft:transcript:AZ-104",
+          "description": "Microsoft Azure Administrator (AZ-104), passed February 2026",
+          "weight": 0.28,
+          "verifiedAt": "2026-02-15T00:00:00Z",
+          "metadata": {
+            "provider": "Microsoft",
+            "certificationId": "AZ-104",
+            "verificationUrl": "https://learn.microsoft.com/api/credentials/example"
+          }
+        },
+        {
+          "type": "certification",
+          "sourceId": "microsoft:transcript:AZ-900",
+          "description": "Microsoft Azure Fundamentals (AZ-900), passed September 2025",
+          "weight": 0.18,
+          "verifiedAt": "2025-09-01T00:00:00Z"
+        },
+        {
+          "type": "course",
+          "sourceId": "credly:google-cloud-fundamentals",
+          "description": "Google Cloud Fundamentals: Core Infrastructure, completed via Coursera",
+          "weight": 0.15,
+          "verifiedAt": "2025-11-20T00:00:00Z"
+        },
+        {
+          "type": "github",
+          "sourceId": "github:repos:terraform-gcp-workloads",
+          "description": "Terraform configurations for production GCP workloads, primary author",
+          "weight": 0.13,
+          "verifiedAt": "2026-04-01T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-10T10:00:00Z"
+    },
+    {
+      "id": "devops-automation",
+      "name": "devops-automation",
+      "displayName": "DevOps Automation",
+      "confidence": 0.69,
+      "executionDepth": {
+        "scale": "team",
+        "context": "Owned CI/CD pipelines for 12-engineer team. Reduced deploy time from 45 min to 8 min."
+      },
+      "evidence": [
+        {
+          "type": "github",
+          "sourceId": "github:repos:internal-cicd",
+          "description": "GitHub Actions workflows, 200+ commits, primary maintainer",
+          "weight": 0.32,
+          "verifiedAt": "2026-04-05T00:00:00Z"
+        },
+        {
+          "type": "certification",
+          "sourceId": "github-cert:actions-2025",
+          "description": "GitHub Actions Certification",
+          "weight": 0.20,
+          "verifiedAt": "2025-08-10T00:00:00Z"
+        },
+        {
+          "type": "assessment",
+          "sourceId": "talentproof:assessment:devops-2025",
+          "description": "DevOps fundamentals assessment, score 86/100",
+          "weight": 0.17,
+          "verifiedAt": "2025-10-05T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-10T10:00:00Z"
+    }
+  ],
+  "collaborationGraph": {
+    "peerCount": 5,
+    "verifiedCollaborations": 2,
+    "domains": ["cloud-infrastructure", "devops-automation"]
+  },
+  "sources": [
+    {
+      "type": "github",
+      "connectedAt": "2025-08-01T00:00:00Z",
+      "lastIndexed": "2026-04-10T00:00:00Z",
+      "status": "active",
+      "artifactCount": 487
+    },
+    {
+      "type": "microsoft-learn",
+      "connectedAt": "2025-09-15T00:00:00Z",
+      "lastIndexed": "2026-04-10T00:00:00Z",
+      "status": "active",
+      "artifactCount": 2
+    },
+    {
+      "type": "credly",
+      "connectedAt": "2025-11-25T00:00:00Z",
+      "lastIndexed": "2026-04-10T00:00:00Z",
+      "status": "active",
+      "artifactCount": 4
+    },
+    {
+      "type": "assessment",
+      "connectedAt": "2025-10-01T00:00:00Z",
+      "lastIndexed": "2025-10-05T00:00:00Z",
+      "status": "active",
+      "artifactCount": 1
+    }
+  ],
+  "attestations": [],
+  "agentCard": {
+    "specVersion": "0.1",
+    "profileUrl": "https://talentproof.ai/p/example-learner",
+    "availability": "passive",
+    "consentLevel": 1,
+    "topClusters": [
+      { "name": "cloud-infrastructure", "confidence": 0.74 },
+      { "name": "devops-automation", "confidence": 0.69 }
+    ],
+    "hasAttestations": false,
+    "sourceCount": 4,
+    "trustScore": 0.71
+  }
+}

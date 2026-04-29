@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workproof-schema.org/v0.1.json",
+  "title": "WorkProof Schema v0.1",
+  "description": "An open specification for verified professional knowledge graphs.",
+  "type": "object",
+  "required": [
+    "specVersion",
+    "generatedAt",
+    "summary",
+    "skillClusters",
+    "sources"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "Reference to this schema file"
+    },
+    "specVersion": {
+      "type": "string",
+      "const": "0.1",
+      "description": "Version of the WorkProof Schema this document conforms to"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when this WorkProof was first generated"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when this WorkProof was last updated"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 280,
+      "description": "AI-generated 2-sentence summary of candidate's strengths"
+    },
+    "growthEdge": {
+      "type": "string",
+      "maxLength": 140,
+      "description": "Where the candidate is developing toward"
+    },
+    "growthVelocity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Rate of WorkProof graph expansion (0-1)"
+    },
+    "skillClusters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/SkillCluster" }
+    },
+    "collaborationGraph": { "$ref": "#/$defs/CollaborationGraph" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Source" }
+    },
+    "attestations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Attestation" }
+    },
+    "agentCard": { "$ref": "#/$defs/AgentCardExtension" }
+  },
+  "$defs": {
+    "SkillCluster": {
+      "type": "object",
+      "required": ["id", "displayName", "confidence", "evidence"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Stable machine identifier, kebab-case"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable slug (may match id)"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display label for UIs"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence score derived from evidence weights"
+        },
+        "executionDepth": {
+          "type": "object",
+          "properties": {
+            "scale": {
+              "type": "string",
+              "enum": ["personal", "team", "org", "production-scale"]
+            },
+            "context": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvidenceItem" }
+        },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "EvidenceItem": {
+      "type": "object",
+      "required": ["type", "sourceId", "weight"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "assessment",
+            "github",
+            "document",
+            "jira",
+            "academic",
+            "bootcamp",
+            "certification",
+            "course",
+            "attestation",
+            "peer"
+          ]
+        },
+        "sourceId": {
+          "type": "string",
+          "description": "Unique identifier for the source artifact"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "Contribution to cluster confidence"
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "CollaborationGraph": {
+      "type": "object",
+      "properties": {
+        "peerCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verifiedCollaborations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "domains": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "c2cEdges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/C2CEdge" },
+          "description": "Only included at consent level L3 or higher"
+        }
+      }
+    },
+    "C2CEdge": {
+      "type": "object",
+      "required": ["peerHandle", "evidenceBasis"],
+      "properties": {
+        "peerHandle": {
+          "type": "string",
+          "description": "Opaque peer identifier"
+        },
+        "sharedClusters": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "collaborationStrength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "evidenceBasis": {
+          "type": "string",
+          "enum": [
+            "github-co-authorship",
+            "attestation-cosignature",
+            "peer-vouching"
+          ]
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "required": ["type", "status"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "github",
+            "google-drive",
+            "notion",
+            "jira",
+            "confluence",
+            "assessment",
+            "slack",
+            "microsoft-learn",
+            "google-learn",
+            "credly",
+            "university",
+            "bootcamp"
+          ]
+        },
+        "connectedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastIndexed": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "error", "disconnected"]
+        },
+        "artifactCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "Attestation": {
+      "type": "object",
+      "required": [
+        "id",
+        "issuerName",
+        "issuerDomain",
+        "issuerType",
+        "period",
+        "attestedClusters",
+        "issuedAt",
+        "candidateApproved",
+        "revoked"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "issuerName": { "type": "string" },
+        "issuerDomain": {
+          "type": "string",
+          "format": "hostname"
+        },
+        "issuerDID": {
+          "type": "string",
+          "description": "Decentralized identifier of issuer"
+        },
+        "issuerType": {
+          "type": "string",
+          "enum": [
+            "employer",
+            "university",
+            "bootcamp",
+            "certification-body"
+          ]
+        },
+        "period": {
+          "type": "object",
+          "required": ["start"],
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "end": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "attestedClusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["clusterId", "confidence"],
+            "properties": {
+              "clusterId": { "type": "string" },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "note": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "candidateApproved": { "type": "boolean" },
+        "revoked": { "type": "boolean" },
+        "credential": {
+          "type": "string",
+          "description": "Encoded W3C VC payload"
+        },
+        "credentialFormat": {
+          "type": "string",
+          "enum": ["jwt_vc", "json_ld_vc"]
+        }
+      }
+    },
+    "AgentCardExtension": {
+      "type": "object",
+      "properties": {
+        "specVersion": {
+          "type": "string",
+          "const": "0.1"
+        },
+        "profileUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["closed", "passive", "active"]
+        },
+        "consentLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "topClusters": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "hasAttestations": { "type": "boolean" },
+        "sourceCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "trustScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

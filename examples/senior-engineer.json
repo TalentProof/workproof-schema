@@ -1,0 +1,130 @@
+{
+  "$schema": "https://workproof-schema.org/v0.1.json",
+  "specVersion": "0.1",
+  "generatedAt": "2026-04-27T10:00:00Z",
+  "updatedAt": "2026-04-27T10:00:00Z",
+  "summary": "Frontend engineer with production-scale React experience and a secondary track record in developer tooling. Strong artifact base across three shipped products and one OSS library.",
+  "growthEdge": "Moving into system design and distributed architecture, active GitHub signal in this area over the last 8 months.",
+  "growthVelocity": 0.73,
+  "skillClusters": [
+    {
+      "id": "frontend-engineering",
+      "name": "frontend-engineering",
+      "displayName": "Frontend Engineering",
+      "confidence": 0.91,
+      "executionDepth": {
+        "scale": "production-scale",
+        "context": "React at >100k MAU across three shipped products, one OSS library with 400+ stars"
+      },
+      "evidence": [
+        {
+          "type": "github",
+          "sourceId": "github:repos:react-dashboard",
+          "description": "847 commits, primary author, TypeScript + React",
+          "weight": 0.45,
+          "verifiedAt": "2026-04-20T00:00:00Z"
+        },
+        {
+          "type": "assessment",
+          "sourceId": "talentproof:assessment:frontend-q3-2025",
+          "description": "Frontend assessment, score 94/100",
+          "weight": 0.35,
+          "verifiedAt": "2025-09-15T00:00:00Z"
+        },
+        {
+          "type": "attestation",
+          "sourceId": "att_01j8abc123",
+          "description": "Employer-attested: led three production React deployments",
+          "weight": 0.20,
+          "verifiedAt": "2024-12-15T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-27T10:00:00Z"
+    },
+    {
+      "id": "developer-tooling",
+      "name": "developer-tooling",
+      "displayName": "Developer Tooling",
+      "confidence": 0.61,
+      "executionDepth": {
+        "scale": "team",
+        "context": "Built internal CLI tools adopted by 15-person engineering team"
+      },
+      "evidence": [
+        {
+          "type": "github",
+          "sourceId": "github:repos:dev-cli",
+          "description": "Primary author of internal CLI, 3 contributors",
+          "weight": 0.45,
+          "verifiedAt": "2026-02-10T00:00:00Z"
+        },
+        {
+          "type": "peer",
+          "sourceId": "peer:handle:anish-mehta",
+          "description": "Co-authored tooling project, verified collaboration",
+          "weight": 0.10,
+          "verifiedAt": "2026-01-15T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-04-27T10:00:00Z"
+    }
+  ],
+  "collaborationGraph": {
+    "peerCount": 8,
+    "verifiedCollaborations": 3,
+    "domains": ["frontend-engineering", "developer-tooling"]
+  },
+  "sources": [
+    {
+      "type": "github",
+      "connectedAt": "2026-03-01T00:00:00Z",
+      "lastIndexed": "2026-04-27T00:00:00Z",
+      "status": "active",
+      "artifactCount": 1204
+    },
+    {
+      "type": "assessment",
+      "connectedAt": "2025-09-10T00:00:00Z",
+      "lastIndexed": "2025-09-15T00:00:00Z",
+      "status": "active",
+      "artifactCount": 2
+    }
+  ],
+  "attestations": [
+    {
+      "id": "att_01j8abc123",
+      "issuerName": "Acme Corporation",
+      "issuerDomain": "acme.com",
+      "issuerDID": "did:web:acme.com",
+      "issuerType": "employer",
+      "period": {
+        "start": "2022-06-01T00:00:00Z",
+        "end": "2024-12-01T00:00:00Z"
+      },
+      "attestedClusters": [
+        {
+          "clusterId": "frontend-engineering",
+          "confidence": 0.88,
+          "note": "Led three production React deployments. Primary author on core UI library."
+        }
+      ],
+      "issuedAt": "2024-12-15T00:00:00Z",
+      "candidateApproved": true,
+      "revoked": false,
+      "credentialFormat": "jwt_vc"
+    }
+  ],
+  "agentCard": {
+    "specVersion": "0.1",
+    "profileUrl": "https://talentproof.ai/p/example-senior",
+    "availability": "passive",
+    "consentLevel": 1,
+    "topClusters": [
+      { "name": "frontend-engineering", "confidence": 0.91 },
+      { "name": "developer-tooling", "confidence": 0.61 }
+    ],
+    "hasAttestations": true,
+    "sourceCount": 2,
+    "trustScore": 0.82
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://workproof-schema.org/v0.1.json",
+  "specVersion": "0.1",
+  "generatedAt": "2026-05-20T10:00:00Z",
+  "summary": "Recent CS graduate with strong frontend assessment results and active GitHub history across four personal projects. Fast learner with high growth velocity \u2014 two new technical domains added in the last six months.",
+  "growthEdge": "Moving from personal projects into collaborative open-source contribution. First OSS PR merged last month.",
+  "growthVelocity": 0.81,
+  "skillClusters": [
+    {
+      "id": "frontend-engineering",
+      "name": "frontend-engineering",
+      "displayName": "Frontend Engineering",
+      "confidence": 0.58,
+      "executionDepth": {
+        "scale": "personal",
+        "context": "Four personal React projects, one deployed. Senior capstone: interactive data visualisation tool."
+      },
+      "evidence": [
+        {
+          "type": "assessment",
+          "sourceId": "talentproof:assessment:frontend-2026",
+          "description": "Frontend assessment, score 88/100",
+          "weight": 0.45,
+          "verifiedAt": "2026-03-10T00:00:00Z"
+        },
+        {
+          "type": "github",
+          "sourceId": "github:repos:portfolio-site",
+          "description": "React portfolio, 120 commits, deployed on Vercel",
+          "weight": 0.25,
+          "verifiedAt": "2026-04-01T00:00:00Z"
+        },
+        {
+          "type": "academic",
+          "sourceId": "berkeley:capstone:2026",
+          "description": "Senior capstone: data visualisation tool, primary author",
+          "weight": 0.20,
+          "verifiedAt": "2026-05-01T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-05-20T10:00:00Z"
+    },
+    {
+      "id": "machine-learning-fundamentals",
+      "name": "machine-learning-fundamentals",
+      "displayName": "Machine Learning Fundamentals",
+      "confidence": 0.42,
+      "executionDepth": {
+        "scale": "personal",
+        "context": "Coursework completion plus two personal projects (image classifier, sentiment analysis)"
+      },
+      "evidence": [
+        {
+          "type": "academic",
+          "sourceId": "berkeley:cs189",
+          "description": "Machine learning coursework, A grade",
+          "weight": 0.25,
+          "verifiedAt": "2025-12-15T00:00:00Z"
+        },
+        {
+          "type": "github",
+          "sourceId": "github:repos:image-classifier",
+          "description": "Personal ML project, image classification using PyTorch",
+          "weight": 0.17,
+          "verifiedAt": "2026-02-15T00:00:00Z"
+        }
+      ],
+      "lastUpdated": "2026-05-20T10:00:00Z"
+    }
+  ],
+  "collaborationGraph": {
+    "peerCount": 3,
+    "verifiedCollaborations": 1,
+    "domains": ["frontend-engineering"]
+  },
+  "sources": [
+    {
+      "type": "assessment",
+      "connectedAt": "2026-03-05T00:00:00Z",
+      "lastIndexed": "2026-03-10T00:00:00Z",
+      "status": "active",
+      "artifactCount": 2
+    },
+    {
+      "type": "github",
+      "connectedAt": "2026-03-15T00:00:00Z",
+      "lastIndexed": "2026-05-19T00:00:00Z",
+      "status": "active",
+      "artifactCount": 47
+    },
+    {
+      "type": "university",
+      "connectedAt": "2026-05-10T00:00:00Z",
+      "lastIndexed": "2026-05-15T00:00:00Z",
+      "status": "active",
+      "artifactCount": 12
+    }
+  ],
+  "attestations": [
+    {
+      "id": "att_grad_01",
+      "issuerName": "UC Berkeley",
+      "issuerDomain": "berkeley.edu",
+      "issuerDID": "did:web:berkeley.edu",
+      "issuerType": "university",
+      "period": {
+        "start": "2022-09-01T00:00:00Z",
+        "end": "2026-05-15T00:00:00Z"
+      },
+      "attestedClusters": [
+        {
+          "clusterId": "frontend-engineering",
+          "confidence": 0.55,
+          "note": "Completed CS upper division coursework. Primary author on senior capstone: distributed task scheduler, deployed to production."
+        }
+      ],
+      "issuedAt": "2026-05-20T00:00:00Z",
+      "candidateApproved": true,
+      "revoked": false,
+      "credentialFormat": "jwt_vc"
+    }
+  ],
+  "agentCard": {
+    "specVersion": "0.1",
+    "profileUrl": "https://talentproof.ai/p/example-grad",
+    "availability": "active",
+    "consentLevel": 1,
+    "topClusters": [
+      { "name": "frontend-engineering", "confidence": 0.58 },
+      { "name": "machine-learning-fundamentals", "confidence": 0.42 }
+    ],
+    "hasAttestations": true,
+    "sourceCount": 3,
+    "trustScore": 0.65
+  }
+}
